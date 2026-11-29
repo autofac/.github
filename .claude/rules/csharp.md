@@ -45,7 +45,7 @@ Every public and protected member has XML documentation, because it becomes Inte
 - A bug reported from application code gets a specification test that reproduces the report. Specification tests are the contract, so changing what one asserts is a behavior change, and the pull request must say so.
 - An integration that implements another framework's contract runs that framework's conformance suite, such as `DependencyInjectionSpecificationTests`, by inheriting it in the `.Specification.Test` project.
 - Keep tests in each class in alphabetical order.
-- Make each test self-contained: build what it needs in the test body or through a static helper, not through shared fields or constructor setup.
+- Make each test self-contained: build what it needs in the test body or through a static helper, not through shared fields or constructor setup. When both test projects need the same helper or test type, give each project its own copy rather than linking files across projects.
 - Every test asserts something. To show no exception is thrown, assert that `Record.Exception` returns `null`. To show an exception is thrown, use `Assert.Throws<T>`, never `try`/`catch`.
 - Write one test per invalid argument rather than one parameterized test. Assert the exception type only, not its message or parameter name.
 - Do not add Arrange, Act, and Assert comments.
