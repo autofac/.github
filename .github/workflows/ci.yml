@@ -210,20 +210,3 @@ jobs:
         if: ${{ startsWith(github.ref, 'refs/tags/v') }}
         run: |
           dotnet nuget push ./artifacts/packages/*.nupkg --skip-duplicate --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_API_KEY }}
-
-  # TEMPORARY: mirrors the publish gate without the ref check, to test it on a branch.
-  publish-gate-check:
-    needs:
-      - build
-      - dotnet-format
-      - pre-commit
-      - verify
-    if: >-
-      ${{ !cancelled()
-      && needs.build.result == 'success'
-      && needs.dotnet-format.result == 'success'
-      && needs.pre-commit.result == 'success'
-      && contains(fromJSON('["success", "skipped"]'), needs.verify.result) }}
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "publish would run; verify=${{ needs.verify.result }}"
