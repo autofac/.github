@@ -157,7 +157,6 @@ jobs:
   verify:
     needs: gate
     if: ${{ needs.gate.outputs.should-build == 'true' && fromJSON(inputs.verify)[0] != null }}
-    name: verify (${{ matrix.name }})
     strategy:
       fail-fast: false
       matrix:
