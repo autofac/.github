@@ -12,7 +12,9 @@ name: Continuous Integration
 #         solution: Autofac.sln
 #
 # Only `solution` is required. Repos that build on .NET Framework override
-# `runs-on: windows-latest` (and usually `dotnet-version: 10.0.x`).
+# `runs-on: windows-latest` (and usually `dotnet-version: 10.0.x`). Repos with
+# checks beyond build and test, such as Native AOT, list them in `verify` so
+# they run in this same workflow run and must pass before anything publishes.
 #
 # This workflow is intentionally self-contained (all jobs inlined) rather than
 # calling other reusable workflows with `uses: ./...`, because a `./` path
@@ -37,6 +39,13 @@ on:
         default: |
           8.0.x
           10.0.x
+      verify:
+        description: >-
+          JSON array of extra default.proj targets that must pass before publishing,
+          each {"name": "...", "runner": "...", "target": "..."}.
+        required: false
+        type: string
+        default: '[]'
     secrets:
       CODECOV_TOKEN:
         description: Token for uploading code coverage metrics to CodeCov.io.
@@ -143,13 +152,44 @@ jobs:
             artifacts/packages/*.nupkg
             artifacts/packages/*.snupkg
 
+  # One job per `verify` entry. A matrix cannot be empty, so the job is skipped
+  # when the caller lists no targets.
+  verify:
+    needs: gate
+    if: ${{ needs.gate.outputs.should-build == 'true' && fromJSON(inputs.verify)[0] != null }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.verify) }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ inputs.dotnet-version }}
+      - name: Run ${{ matrix.target }}
+        run: dotnet msbuild ./default.proj -t:${{ matrix.target }}
+
   # Publish beta packages (develop) and release packages (version tags).
   publish:
     needs:
       - build
       - dotnet-format
       - pre-commit
-    if: ${{ github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v') }}
+      - verify
+    # A skipped job skips every job that needs it unless the condition says
+    # otherwise, so `verify` may be skipped (no targets) but never failed.
+    if: >-
+      ${{ !cancelled()
+      && needs.build.result == 'success'
+      && needs.dotnet-format.result == 'success'
+      && needs.pre-commit.result == 'success'
+      && contains(fromJSON('["success", "skipped"]'), needs.verify.result)
+      && (github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Setup .NET
