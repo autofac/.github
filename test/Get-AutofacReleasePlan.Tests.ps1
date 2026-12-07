@@ -77,12 +77,19 @@ BeforeAll {
     Initialize-TestRepository -Name 'Samples' -Branch 'main' -File @{
         'src/Sample/Sample.csproj'      = Get-ProjectXml -Reference @{ 'Autofac.Mvc5.Owin' = '1.0.0' }
     }
+
+    # A clone whose local develop is one commit behind origin/develop.
+    Initialize-TestRepository -Name 'Stale' -File @{ 'default.proj' = '<Project />' }
+    $stale = Join-Path -Path $TestDrive -ChildPath 'Stale'
+    & git -C $stale commit --quiet --allow-empty --message 'Second commit'
+    & git -C $stale update-ref 'refs/remotes/origin/develop' HEAD
+    & git -C $stale reset --quiet --hard 'HEAD~1'
 }
 
 Describe 'Get-AutofacReleasePlan' {
     Context 'After a core release' {
         BeforeAll {
-            $script:result = @(& $script:plan -Package 'Autofac' -WorkspacePath $TestDrive -NoFetch)
+            $script:result = @(& $script:plan -Package 'Autofac' -WorkspacePath $TestDrive -NoFetch -ExpectedRepository @() -WarningAction SilentlyContinue)
             $script:levels = @{}
             $script:result | ForEach-Object -Process { $script:levels[$_.Repository] = $_.Level }
         }
@@ -127,14 +134,38 @@ Describe 'Get-AutofacReleasePlan' {
 
     Context 'After an integration release' {
         It 'Includes only what depends on the released package' {
-            $result = @(& $script:plan -Package 'Autofac.Owin' -WorkspacePath $TestDrive -NoFetch)
+            $result = @(& $script:plan -Package 'Autofac.Owin' -WorkspacePath $TestDrive -NoFetch -ExpectedRepository @() -WarningAction SilentlyContinue)
             $result.Repository | Should -Be @('Owin', 'MvcOwin', 'Tested', 'Samples')
+        }
+    }
+
+    Context 'Checking the workspace' {
+        BeforeAll {
+            & $script:plan -Package 'Autofac' -WorkspacePath $TestDrive -NoFetch -ExpectedRepository @('Core', 'Owin', 'NotCloned') -WarningVariable warnings -WarningAction SilentlyContinue | Out-Null
+            $script:warnings = @($warnings | ForEach-Object -Process { "$_" })
+        }
+
+        It 'Warns about an expected repository that is not cloned' {
+            $script:warnings | Should -Contain ($script:warnings | Where-Object -FilterScript { $_ -like 'autofac/NotCloned is not cloned*' })
+            @($script:warnings | Where-Object -FilterScript { $_ -like 'autofac/NotCloned is not cloned*' }).Count | Should -Be 1
+        }
+
+        It 'Does not warn about expected repositories that are cloned' {
+            @($script:warnings | Where-Object -FilterScript { $_ -like 'autofac/Core *' -or $_ -like 'autofac/Owin *' }).Count | Should -Be 0
+        }
+
+        It 'Warns when a local default branch is behind the remote' {
+            @($script:warnings | Where-Object -FilterScript { $_ -like 'In Stale, local develop is 1 commits behind*' }).Count | Should -Be 1
+        }
+
+        It 'Warns when -NoFetch reads refs that were never fetched' {
+            @($script:warnings | Where-Object -FilterScript { $_ -like 'Core has never been fetched*' }).Count | Should -Be 1
         }
     }
 
     Context 'With an unknown package' {
         It 'Throws' {
-            { & $script:plan -Package 'Autofac.Missing' -WorkspacePath $TestDrive -NoFetch } | Should -Throw '*Autofac.Missing*'
+            { & $script:plan -Package 'Autofac.Missing' -WorkspacePath $TestDrive -NoFetch -ExpectedRepository @() -WarningAction SilentlyContinue } | Should -Throw '*Autofac.Missing*'
         }
     }
 }

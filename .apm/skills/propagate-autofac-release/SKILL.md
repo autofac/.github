@@ -34,6 +34,12 @@ Run the plan from this repository's root:
 
 It reads every clone at its remote default branch and returns each repository the release reaches, with a level, its last tag, the packages it produces, and its references to packages in the cascade. A repository's level is one more than the highest level of anything it references, test projects included, so a level can start once every lower level is on NuGet. Examples, which produces no packages, comes last.
 
+The plan sees only what is cloned. Read its warnings before trusting it:
+
+- **Not cloned**: a repository in the organization has no clone in the workspace, so it and everything that depends on it are missing from the plan. Stop, tell the maintainer, and clone it beside the others before going on.
+- **Could not fetch**: the plan used that repository's last fetched state. Fix the fetch or confirm with the maintainer that the old state is current.
+- **Behind**: a clone's local default branch is behind the remote. The plan reads the remote, so it is still right, but work in a worktree from the remote branch rather than in that clone.
+
 Then sort each repository into one of three kinds:
 
 | Kind | How to tell | What it gets |

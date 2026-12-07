@@ -6,6 +6,8 @@
 
     Package references in test projects count, because a test project that references an unreleased version fails to restore. A repository without default.proj, such as Examples, produces no packages and lands last.
 
+    A plan is only as complete as the workspace. Before planning, the script compares the clones with the organization's repositories that are not archived, and warns about every one that is missing, because a missing clone silently drops that repository and everything that depends on it. It also warns when a repository could not be fetched, when -NoFetch reads refs more than a day old, and when a clone's local default branch is behind the remote.
+
     The script only reads. It fetches each repository, but changes no files, branches, or remote state.
 .PARAMETER Package
     The package IDs that were just released, such as Autofac. A package produced by one of the workspace repositories pulls that repository in at level 0.
@@ -13,6 +15,8 @@
     The folder holding a clone of each Autofac repository. Defaults to the parent of the clone this script is in.
 .PARAMETER NoFetch
     Uses the remote-tracking branches as they are, without fetching.
+.PARAMETER ExpectedRepository
+    The repository names the workspace should hold. Defaults to every repository in the autofac organization that is not archived, listed with gh. When gh cannot list them, the script warns and skips the check.
 .OUTPUTS
     One object per repository with Level, Repository, DefaultBranch, LastTag, Packages, and References properties. References lists each reference to a package in the cascade as "Name Version", marked "(test)" when only a test project uses it. LastTag is empty for a repository that has never been released.
 .EXAMPLE
@@ -36,7 +40,10 @@ param(
     [string]$WorkspacePath = (Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent),
 
     [Parameter()]
-    [switch]$NoFetch
+    [switch]$NoFetch,
+
+    [Parameter()]
+    [string[]]$ExpectedRepository
 )
 
 Set-StrictMode -Version Latest
@@ -60,12 +67,30 @@ function Read-Repository {
     param([System.IO.DirectoryInfo]$Directory, [bool]$Fetch)
 
     $origin = & git -C $Directory.FullName remote get-url origin 2>$null
-    if ($LASTEXITCODE -ne 0 -or $origin -notmatch 'github\.com[:/]autofac/') {
+    if ($LASTEXITCODE -ne 0 -or $origin -notmatch 'github\.com[:/]autofac/(?<name>[^/]+?)(\.git)?$') {
         return $null
     }
 
+    $name = $Matches['name']
     if ($Fetch) {
-        Invoke-Git -RepositoryPath $Directory.FullName -ArgumentList @('fetch', '--quiet', '--tags', 'origin') | Out-Null
+        & git -C $Directory.FullName fetch --quiet --tags origin 2>$null
+        if ($LASTEXITCODE -ne 0) {
+            # Documentation moves its version tag on purpose, and fetching tags refuses to clobber the local copy.
+            & git -C $Directory.FullName fetch --quiet origin 2>$null
+        }
+
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning -Message "Could not fetch $name. The plan uses whatever was fetched last."
+        }
+    }
+    else {
+        $fetchHead = Join-Path -Path $Directory.FullName -ChildPath '.git/FETCH_HEAD'
+        if (-not (Test-Path -LiteralPath $fetchHead -PathType Leaf)) {
+            Write-Warning -Message "$name has never been fetched, so its remote refs may be stale. Run without -NoFetch."
+        }
+        elseif ((Get-Item -LiteralPath $fetchHead).LastWriteTimeUtc -lt [datetime]::UtcNow.AddDays(-1)) {
+            Write-Warning -Message "$name was last fetched more than a day ago. Run without -NoFetch."
+        }
     }
 
     $branch = 'develop'
@@ -75,6 +100,14 @@ function Read-Repository {
     }
 
     $ref = "refs/remotes/origin/$branch"
+    & git -C $Directory.FullName rev-parse --quiet --verify "refs/heads/$branch" 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+        $behind = [int](Invoke-Git -RepositoryPath $Directory.FullName -ArgumentList @('rev-list', '--count', "refs/heads/$branch..$ref"))
+        if ($behind -gt 0) {
+            Write-Warning -Message "In $name, local $branch is $behind commits behind origin/$branch. The plan reads origin/$branch, but update the clone before working in it."
+        }
+    }
+
     $files = Invoke-Git -RepositoryPath $Directory.FullName -ArgumentList @('ls-tree', '-r', '--name-only', $ref)
     $isLibrary = $files -contains 'default.proj'
     $packages = [System.Collections.Generic.List[string]]::new()
@@ -111,6 +144,7 @@ function Read-Repository {
     }
 
     return [PSCustomObject]@{
+        Name          = $name
         Repository    = $Directory.Name
         DefaultBranch = $branch
         LastTag       = $lastTag
@@ -119,13 +153,34 @@ function Read-Repository {
     }
 }
 
-$repositories = @(Get-ChildItem -LiteralPath $WorkspacePath -Directory |
-        Where-Object -FilterScript { Test-Path -LiteralPath (Join-Path -Path $_.FullName -ChildPath '.git') } |
-        ForEach-Object -Process {
-            Write-Verbose -Message "Reading $($_.Name)."
-            Read-Repository -Directory $_ -Fetch (-not $NoFetch.IsPresent)
-        } |
-        Where-Object -FilterScript { $_ })
+# A foreach statement rather than ForEach-Object, so callers' -WarningVariable sees the per-repository warnings.
+$repositories = [System.Collections.Generic.List[PSCustomObject]]::new()
+foreach ($directory in Get-ChildItem -LiteralPath $WorkspacePath -Directory -Force) {
+    if (-not (Test-Path -LiteralPath (Join-Path -Path $directory.FullName -ChildPath '.git'))) {
+        continue
+    }
+
+    Write-Verbose -Message "Reading $($directory.Name)."
+    $read = Read-Repository -Directory $directory -Fetch (-not $NoFetch.IsPresent)
+    if ($read) {
+        $repositories.Add($read)
+    }
+}
+
+if (-not $PSBoundParameters.ContainsKey('ExpectedRepository')) {
+    $listed = & gh repo list autofac --no-archived --limit 1000 --json name --jq '.[].name' 2>$null
+    if ($LASTEXITCODE -eq 0) {
+        $ExpectedRepository = @($listed)
+    }
+    else {
+        Write-Warning -Message 'Could not list the autofac repositories with gh, so the plan cannot tell whether the workspace is missing any.'
+    }
+}
+
+$cloned = @($repositories | ForEach-Object -Process { $_.Name })
+foreach ($missing in @($ExpectedRepository | Where-Object -FilterScript { $_ -and $_ -notin $cloned })) {
+    Write-Warning -Message "autofac/$missing is not cloned in $WorkspacePath, so the plan leaves out it and everything that depends on it. Clone it beside the others and run the plan again."
+}
 
 $producer = @{}
 foreach ($repository in $repositories) {

@@ -14,18 +14,18 @@ Credit people. Every change links its pull request and its issue, and names its 
 
 ## Routine Release
 
-Use this for patch releases and for minor releases whose additions need no explanation beyond one line each. It is the shape GitHub generates, written by hand.
+Use this for patch releases and for minor releases whose additions need no explanation beyond one line each. It is the shape GitHub generates, written by hand. The examples here use placeholder logins and numbers; use the real ones from each pull request.
 
 ```markdown
 ## What's Changed
 
-* Fix `Func<T>` on Mono full AOT by @tillig in https://github.com/autofac/Autofac/pull/1520 (fixes #1519) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`. Thanks to @ricmar02 for the report.
-* Reduce decorator allocations by @chrisbbe in https://github.com/autofac/Autofac/pull/1512
+* Fix `Func<T>` on Mono full AOT by @author-one in https://github.com/autofac/Autofac/pull/1111 (fixes #1110) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`. Thanks to @reporter for the report.
+* Reduce decorator allocations by @author-two in https://github.com/autofac/Autofac/pull/1112
 * `System.Diagnostics.DiagnosticSource` and `Microsoft.Bcl.AsyncInterfaces` (netstandard2.0 only) move to 10.0.15.
 
 ## New Contributors
 
-* @chrisbbe made their first contribution in https://github.com/autofac/Autofac/pull/1505
+* @author-two made their first contribution in https://github.com/autofac/Autofac/pull/1105
 
 **Full Changelog**: https://github.com/autofac/Autofac/compare/v9.3.4...v9.3.5
 ```
@@ -55,7 +55,7 @@ Updated Autofac for .NET 10. New current set of target frameworks: `net10.0;net8
 ## Breaking Changes
 
 - Dropped support for `net6.0` and `net7.0`.
-- Converted `ResolveRequest` into a `readonly struct` (#1397 - thanks @SergeiPavlov!).
+- Converted `ResolveRequest` into a `readonly struct` (#1113 - thanks @author-three!).
 
 ## Additional Changes
 
