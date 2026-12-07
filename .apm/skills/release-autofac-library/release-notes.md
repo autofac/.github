@@ -1,0 +1,112 @@
+# Release Notes
+
+The GitHub release is what consumers read before they upgrade. It tells them what they will notice, not what the maintainers did. Read the repository's last few releases with `gh release list` and `gh release view` before drafting, and pick the shape below that fits the release.
+
+## What Goes In
+
+Include what a consumer of the package sees: behavior changes, bug fixes, performance changes, new or changed public API, target framework changes, and changes to the dependencies the package brings with it.
+
+Leave out everything else: CI and build changes, test restructuring, analyzer and formatting fixes, AI instruction refreshes, and test or analyzer package updates. A release whose only consumer-visible change is a dependency update says exactly that, in one bullet.
+
+Write each entry in plain language. Describe the effect for the consumer, not the pull request title: "Improved cache performance for reflection lookups", not "Refactor ReflectionCacheSet". Add a sentence after ` - ` when the consumer needs to know who is affected or what to do, such as "If you are on 9.3.3 and register an open generic against more than one service, upgrade."
+
+Credit people. Every change links its pull request and its issue, and names its author. Thank whoever reported a bug when it was someone other than the author.
+
+## Routine Release
+
+Use this for patch releases and for minor releases whose additions need no explanation beyond one line each. It is the shape GitHub generates, written by hand.
+
+```markdown
+## What's Changed
+
+* Fix `Func<T>` on Mono full AOT by @tillig in https://github.com/autofac/Autofac/pull/1520 (fixes #1519) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`. Thanks to @ricmar02 for the report.
+* Reduce decorator allocations by @chrisbbe in https://github.com/autofac/Autofac/pull/1512
+* `System.Diagnostics.DiagnosticSource` and `Microsoft.Bcl.AsyncInterfaces` (netstandard2.0 only) move to 10.0.15.
+
+## New Contributors
+
+* @chrisbbe made their first contribution in https://github.com/autofac/Autofac/pull/1505
+
+**Full Changelog**: https://github.com/autofac/Autofac/compare/v9.3.4...v9.3.5
+```
+
+- Use one flat list. Do not group entries by kind or by contributor.
+- Put the most consequential entries first, usually fixes for regressions.
+- List a dependency update as one bullet at the end.
+- Leave out "New Contributors" when there are none. A first contribution is someone's first merged pull request to that repository: check with `gh pr list --author <login> --state merged`.
+
+A release that only updates dependencies is a single bullet:
+
+```markdown
+## What's Changed
+
+* Autofac moves to 9.3.5, and `Microsoft.Extensions.ObjectPool` moves to 10.0.15.
+
+**Full Changelog**: https://github.com/autofac/Autofac.Pooling/compare/v2.0.1...v2.0.2
+```
+
+## Breaking Release
+
+Use this for every major version. Consumers need to see what will break before anything else.
+
+```markdown
+Updated Autofac for .NET 10. New current set of target frameworks: `net10.0;net8.0;netstandard2.1;netstandard2.0`
+
+## Breaking Changes
+
+- Dropped support for `net6.0` and `net7.0`.
+- Converted `ResolveRequest` into a `readonly struct` (#1397 - thanks @SergeiPavlov!).
+
+## Additional Changes
+
+- Added support for `net10.0`.
+- Updated dependencies:
+  - System.Diagnostics.DiagnosticSource 8.0.1 => 10.0.0
+  - Microsoft.Bcl.AsyncInterfaces 8.0.0 => 10.0.0
+
+**Full Changelog**: https://github.com/autofac/Autofac/compare/v8.4.0...v9.0.0
+```
+
+- An optional sentence above the first heading says what the release is about.
+- Each breaking change says what a consumer has to do, when that is not obvious: raise a target framework, change a call, or take a new minimum Autofac version.
+- A new minimum version of a dependency is breaking when it is a major-version jump, such as moving from Autofac 8 to Autofac 9.
+
+## Feature Release
+
+Use this when a release adds a whole new supported feature, not a convenience overload. Consumers need to know it exists and how to start using it.
+
+````markdown
+This is a pretty big release for Autofac with some major new functionality!
+
+## AnyKey Support
+
+Autofac now [natively supports `AnyKey`](https://github.com/autofac/Autofac/pull/1475). It behaves the way `AnyKey` works in Microsoft.Extensions.DependencyInjection:
+
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterType<Service>().Keyed<IService>(KeyedService.AnyKey);
+
+var container = builder.Build();
+
+// Registering as AnyKey allows it to respond to any key.
+var service = container.ResolveKeyed<IService>("service1");
+```
+
+## General Performance Improvements
+
+A pass over the resolve path [added caching](https://github.com/autofac/Autofac/pull/1478) for reflection data and optimized a few common cases.
+
+**Full Changelog**: https://github.com/autofac/Autofac/compare/v9.0.0...v9.1.0
+````
+
+- Give each feature its own heading, named for the feature.
+- Show the smallest code sample that gets a consumer started, and link the pull request and the documentation page or specification tests with more detail.
+- Call out costs and caveats in a blockquote, such as a feature that hurts performance and should stay off in production.
+- Smaller changes follow in their own sections, or in one "Additional Changes" list.
+- A feature release that also breaks something puts "Breaking Changes" first.
+
+## Before Publishing
+
+- Every pull request link, issue number, and author is right. Check each one with `gh pr view`.
+- The compare link runs from the previous release's tag to this one. When the previous tag is not an ancestor of this one, because an old release left a merge commit on `main`, use the previous release's tag anyway rather than whatever `git describe` finds.
+- No entry describes CI, tests, analyzers, formatting, or instruction changes.
