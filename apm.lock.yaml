@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.39.2
+apm_version: 0.39.4
 manifest_targets:
 - claude
 - codex
@@ -32,7 +32,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4d21c6223dd893b35c08d26d9f8e6e14aab5eacc4df3def1caa3e22da1c238d8
+  content_hash: sha256:17cf689b882ded1650dd181a61ebf8db12a0b1095e18512b75913a0209937569
 - kind: project-relative
   target: claude
   value: .claude/rules/markdown.md
@@ -140,7 +140,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a05cfe69e3d183641fcf3157c9b7940bc5a944b974de5b148b390cd416ab71b0
+  content_hash: sha256:9be11b24d16c5e753db3d91a11faa789ab999e21d42e4cc945e1ad13e4ec61f4
 - kind: project-relative
   target: copilot
   value: .github/instructions/issues.instructions.md
@@ -221,7 +221,7 @@ local_deployed_file_hashes:
   .agents/skills/review-autofac-pull-request/SKILL.md: sha256:ce864eff079e9b275b1242cfdf5efef32f813eae403b47892634523ded44fb93
   .claude/agents/autofac-pull-request-reviewer.md: sha256:e0624b885354749260c688e1ab5c699b124d62f9a0bdb1a6f0cc3fb3fe6f7577
   .claude/rules/csharp.md: sha256:a8b4b542b51a992f72614bcc4287678d9f1050265706aed84b06006497f7d099
-  .claude/rules/github-actions.md: sha256:4d21c6223dd893b35c08d26d9f8e6e14aab5eacc4df3def1caa3e22da1c238d8
+  .claude/rules/github-actions.md: sha256:17cf689b882ded1650dd181a61ebf8db12a0b1095e18512b75913a0209937569
   .claude/rules/markdown.md: sha256:c52dc6909725b9b1538a52e07b39f912239fe87715319515f428da3820a8555f
   .claude/rules/powershell.md: sha256:55cb8f0ce29f8e50fadc3683e24573ff909195e9d409c5b940f12aabbc67fb72
   .claude/skills/review-autofac-pull-request/SKILL.md: sha256:ce864eff079e9b275b1242cfdf5efef32f813eae403b47892634523ded44fb93
@@ -230,7 +230,7 @@ local_deployed_file_hashes:
   .github/instructions/commit.instructions.md: sha256:3c5176805890fbf2fde74b36e2f7d403c2377d421cf3eaa23ca3872b94e248e4
   .github/instructions/csharp.instructions.md: sha256:9276bb5b3a44f7722bd06138d39a12bbb1167996a3b0d3bcc80b5e2236ceb160
   .github/instructions/documentation.instructions.md: sha256:3b45d80a35bafa091470903d371357eb812b8adab3c1429b33428593d5903434
-  .github/instructions/github-actions.instructions.md: sha256:a05cfe69e3d183641fcf3157c9b7940bc5a944b974de5b148b390cd416ab71b0
+  .github/instructions/github-actions.instructions.md: sha256:9be11b24d16c5e753db3d91a11faa789ab999e21d42e4cc945e1ad13e4ec61f4
   .github/instructions/issues.instructions.md: sha256:01316573d66593d05f3eea876af1517d7e4125e72688889aa6d42de58fdd6bc1
   .github/instructions/library-design.instructions.md: sha256:35ef636d0f4f3b96e52a28a42d709c99c45ad7e6ba42ec36ee6b05182ac77c46
   .github/instructions/markdown.instructions.md: sha256:4720377385281e6196f92bf0b1657a8f7dd93bd481ec9f5fbca2cf0ffc08d6cb
