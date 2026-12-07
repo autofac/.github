@@ -19,20 +19,24 @@ Use this for patch releases and for minor releases whose additions need no expla
 ```markdown
 ## What's Changed
 
-* Fix `Func<T>` on Mono full AOT by @author-one in https://github.com/autofac/Autofac/pull/1111 (fixes #1110) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`. Thanks to @reporter for the report.
-* Reduce decorator allocations by @author-two in https://github.com/autofac/Autofac/pull/1112
-* `System.Diagnostics.DiagnosticSource` and `Microsoft.Bcl.AsyncInterfaces` (netstandard2.0 only) move to 10.0.15.
+- Fix `Func<T>` on Mono full AOT by @author-one in https://github.com/autofac/Autofac/pull/1111 (fixes #1110) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`. Thanks to @reporter for the report.
+- Reduce decorator allocations by @author-two in https://github.com/autofac/Autofac/pull/1112
+- Updated dependencies:
+  - System.Diagnostics.DiagnosticSource 10.0.1 => 10.0.15
+  - Microsoft.Bcl.AsyncInterfaces (netstandard2.0 only) 10.0.1 => 10.0.15
 
 ## New Contributors
 
-* @author-two made their first contribution in https://github.com/autofac/Autofac/pull/1105
+- @author-two made their first contribution in https://github.com/autofac/Autofac/pull/1105
 
 **Full Changelog**: https://github.com/autofac/Autofac/compare/v9.3.4...v9.3.5
 ```
 
 - Use one flat list. Do not group entries by kind or by contributor.
 - Put the most consequential entries first, usually fixes for regressions.
-- List a dependency update as one bullet at the end.
+- List dependency updates as one `Updated dependencies:` bullet at the end, with one nested item per package: `Name old => new`. When only one package moved, keep it on one line: `Updated dependency: Name old => new`.
+- Take both versions from the project files under `src/`, the old one at the previous release's tag and the new one at the release commit, so a package moved twice since the last release still shows one step. Leave out test, analyzer, and build-only packages.
+- Add the target framework in parentheses after the name when a package applies to only some of them, such as `Microsoft.Bcl.AsyncInterfaces (netstandard2.0 only)`.
 - Leave out "New Contributors" when there are none. A first contribution is someone's first merged pull request to that repository: check with `gh pr list --author <login> --state merged`.
 
 A release that only updates dependencies is a single bullet:
@@ -40,7 +44,19 @@ A release that only updates dependencies is a single bullet:
 ```markdown
 ## What's Changed
 
-* Autofac moves to 9.3.5, and `Microsoft.Extensions.ObjectPool` moves to 10.0.15.
+- Updated dependencies:
+  - Autofac 9.3.4 => 9.3.5
+  - Microsoft.Extensions.ObjectPool 10.0.13 => 10.0.15
+
+**Full Changelog**: https://github.com/autofac/Autofac.Pooling/compare/v2.0.1...v2.0.2
+```
+
+If only one dependency changed, put it inline:
+
+```markdown
+## What's Changed
+
+- Updated dependency: Autofac 9.3.4 => 9.3.5
 
 **Full Changelog**: https://github.com/autofac/Autofac.Pooling/compare/v2.0.1...v2.0.2
 ```
