@@ -10,7 +10,7 @@ Leave out everything else: CI and build changes, test restructuring, analyzer an
 
 Write each entry in plain language. Describe the effect for the consumer, not the pull request title: "Improved cache performance for reflection lookups", not "Refactor ReflectionCacheSet". Add a sentence after ` - ` when the consumer needs to know who is affected or what to do, such as "If you are on 9.3.3 and register an open generic against more than one service, upgrade."
 
-Credit people. Every change links its pull request and its issue, and names its author. Thank whoever reported a bug when it was someone other than the author.
+Credit people. Every change links its pull request and its issue, and names its author. Thank whoever reported a bug when it was someone other than the author. A change pushed straight to `develop` has no pull request to link: describe it without one, and name its author only when it was not a maintainer's routine update.
 
 ## Routine Release
 
@@ -107,6 +107,7 @@ A pass over the resolve path [added caching](https://github.com/autofac/Autofac/
 
 ## Before Publishing
 
+- Every commit since the last release is either in the notes or deliberately left out as housekeeping, including commits that never had a pull request.
 - Every pull request link, issue number, and author is right. Check each one with `gh pr view`.
 - The compare link runs from the previous release's tag to this one. When the previous tag is not an ancestor of this one, because an old release left a merge commit on `main`, use the previous release's tag anyway rather than whatever `git describe` finds.
 - No entry describes CI, tests, analyzers, formatting, or instruction changes.

@@ -26,10 +26,12 @@ Work in a worktree branched from a freshly fetched `origin/develop`, never in th
 
 ### 1. Survey What Changed
 
-1. Find the last release with `git describe --tags --abbrev=0 origin/main` and list the commits since it.
+1. Find the last release: the newest tag from `gh release list`, which should match `git describe --tags --abbrev=0 origin/main`. When they disagree, the last release left a merge commit on `main`, and the release's tag is the one to compare against.
 2. If the repository has never been tagged, it has never been released. Stop releasing here: update only the references the invoker asked for, land them on `develop` through a pull request, and leave the version alone. The same goes for a repository whose `develop` build already fails for unrelated reasons. Confirm the pull request fails exactly the way `develop` does before landing it.
-3. Read each merged pull request since the tag, and its linked issues, with `gh pr view <n> --json title,body,author,closingIssuesReferences`. Sort each into consumer-visible, such as behavior, fixes, performance, public API, target frameworks, and shipped dependencies, or housekeeping, such as CI, tests, analyzers, formatting, and instructions.
-4. List open pull requests. Mention any that look meant for this release, but do not wait on drafts.
+3. List every commit since the tag with `git log <tag>..origin/develop`. The commits are the change list, not the merged pull requests, because maintainers push small changes such as dependency updates straight to `develop`.
+4. Find each commit's pull request with `gh api repos/autofac/<repo>/commits/<sha>/pulls`, and read it and its linked issues with `gh pr view <n> --json title,body,author,closingIssuesReferences`. Several commits often share one pull request. For a commit with none, read its diff with `git show <sha>`, since its subject may not say what a consumer would notice.
+5. Sort each change into consumer-visible, such as behavior, fixes, performance, public API, target frameworks, and shipped dependencies, or housekeeping, such as CI, tests, analyzers, formatting, and instructions. A change to a project file under `src/` that moves a package reference is a shipped dependency change, whoever pushed it.
+6. List open pull requests. Mention any that look meant for this release, but do not wait on drafts.
 
 ### 2. Update Dependencies
 
