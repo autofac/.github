@@ -35,7 +35,7 @@ Work in a worktree branched from a freshly fetched `origin/develop`, never in th
 
 ### 2. Update Dependencies
 
-Run `NuGetAudit=false dotnet outdated -u`, then put back what must not move:
+Run `dotnet outdated -u`, then put back what must not move:
 
 - Packages the library ships with stay on the current .NET major, which is the one in `global.json`: `Microsoft.Extensions.*`, `System.*`, `Microsoft.Bcl.*`, `Microsoft.AspNetCore.*`, and `Microsoft.SourceLink.GitHub`. Take the latest patch with `dotnet outdated -u -vl Major -inc <prefix>`. A new major drops target frameworks consumers still use, so it is its own release, decided by a maintainer.
 - Autofac packages move only to the version the invoker named. A library does not raise its minimum Autofac version without a reason.
@@ -44,7 +44,9 @@ Run `NuGetAudit=false dotnet outdated -u`, then put back what must not move:
 
 When a raised Autofac reference brings a newer Microsoft package than one the project references directly, restore fails with `NU1605`. Raise that direct reference to match, and in .NET Framework projects update its binding redirect too.
 
-Build with `NuGetAudit=false dotnet msbuild ./default.proj`. Fix new StyleCop and Sonar findings the way the C# rules say, without suppressing them. The net481 tests cannot run off Windows, so on macOS or Linux a .NET Framework repository is clean once compilation reports no errors. CI runs its tests. Run `NuGetAudit=false dotnet format <solution> --verify-no-changes` last.
+Build with `dotnet msbuild ./default.proj`. Fix new StyleCop and Sonar findings the way the C# rules say, without suppressing them. The net481 tests cannot run off Windows, so on macOS or Linux a .NET Framework repository is clean once compilation reports no errors. CI runs its tests. Run `dotnet format <solution> --verify-no-changes` last.
+
+Some package feeds, such as a corporate mirror, cannot answer NuGet's vulnerability audit, and Release builds then fail with `NU1900: Error occurred while getting package vulnerability data`. Only when that happens, set `NuGetAudit=false` in the environment for the local commands, and say so in the report. Never commit the setting: CI audits every pull request, so the check still runs.
 
 ### 3. Choose the Version
 
