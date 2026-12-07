@@ -150,7 +150,7 @@ From a general policy perspective, we should always be *compatible* with the lat
 
 We follow the [Gitflow workflow process](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow/). Ongoing development happens on `develop`, and the release branch is `main`.
 
-Pushes to `develop` publish packages to [GitHub Packages](https://github.com/orgs/autofac/packages), which is where you get builds for testing before a release. Pushing a `vX.Y.Z` tag publishes to both GitHub Packages and NuGet - **the tag push is what releases to NuGet, not the push of `main`.**
+Pushes to `develop` publish packages to [GitHub Packages](https://github.com/orgs/autofac/packages), which is where you get builds for testing before a release. Pushing a `vX.Y.Z` tag publishes to both GitHub Packages and NuGet - **the tag push is what releases to NuGet, not the push of `main`.** The NuGet push uses [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing), so each repository needs a policy on nuget.org trusting its `main.yml` before its first release.
 
 **After a release, `develop` and `main` must point at the exact same commit hash.** Not equivalent content - the same hash. The release has to ship the commit that was actually built and validated on `develop`.
 
