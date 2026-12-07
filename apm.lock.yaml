@@ -95,7 +95,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:04354db120cad01b7b2f9de411d7a7b31fdcfcde00664664a5c564600ad7d46b
+  content_hash: sha256:9415e7b235c7bba84549d62bb967cd90bbb1d49f3a3c673d12d19457a34deab5
 - kind: project-relative
   target: claude
   value: .claude/skills/release-autofac-library/scripts/Publish-AutofacRelease.ps1
@@ -167,7 +167,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:04354db120cad01b7b2f9de411d7a7b31fdcfcde00664664a5c564600ad7d46b
+  content_hash: sha256:9415e7b235c7bba84549d62bb967cd90bbb1d49f3a3c673d12d19457a34deab5
 - kind: project-relative
   target: codex
   value: .agents/skills/release-autofac-library/scripts/Publish-AutofacRelease.ps1
@@ -340,7 +340,7 @@ local_deployed_files:
 local_deployed_file_hashes:
   .agents/skills/propagate-autofac-release/SKILL.md: sha256:31c2ed85c89022233fbc1ad15fd63f9e2f18c15b4b6e86e282f557b6b2161d70
   .agents/skills/release-autofac-library/SKILL.md: sha256:694c391c678b2838ae93214f06d8ca08365c374f753be623673faff626e6e228
-  .agents/skills/release-autofac-library/release-notes.md: sha256:04354db120cad01b7b2f9de411d7a7b31fdcfcde00664664a5c564600ad7d46b
+  .agents/skills/release-autofac-library/release-notes.md: sha256:9415e7b235c7bba84549d62bb967cd90bbb1d49f3a3c673d12d19457a34deab5
   .agents/skills/release-autofac-library/scripts/Publish-AutofacRelease.ps1: sha256:0fe3f04b5a08cc2cc0f07ab30db0f521815d689f02893a43c0fc8c4c47fb04fd
   .agents/skills/review-autofac-pull-request/SKILL.md: sha256:ce864eff079e9b275b1242cfdf5efef32f813eae403b47892634523ded44fb93
   .claude/agents/autofac-pull-request-reviewer.md: sha256:e0624b885354749260c688e1ab5c699b124d62f9a0bdb1a6f0cc3fb3fe6f7577
@@ -350,7 +350,7 @@ local_deployed_file_hashes:
   .claude/rules/powershell.md: sha256:55cb8f0ce29f8e50fadc3683e24573ff909195e9d409c5b940f12aabbc67fb72
   .claude/skills/propagate-autofac-release/SKILL.md: sha256:31c2ed85c89022233fbc1ad15fd63f9e2f18c15b4b6e86e282f557b6b2161d70
   .claude/skills/release-autofac-library/SKILL.md: sha256:694c391c678b2838ae93214f06d8ca08365c374f753be623673faff626e6e228
-  .claude/skills/release-autofac-library/release-notes.md: sha256:04354db120cad01b7b2f9de411d7a7b31fdcfcde00664664a5c564600ad7d46b
+  .claude/skills/release-autofac-library/release-notes.md: sha256:9415e7b235c7bba84549d62bb967cd90bbb1d49f3a3c673d12d19457a34deab5
   .claude/skills/release-autofac-library/scripts/Publish-AutofacRelease.ps1: sha256:0fe3f04b5a08cc2cc0f07ab30db0f521815d689f02893a43c0fc8c4c47fb04fd
   .claude/skills/review-autofac-pull-request/SKILL.md: sha256:ce864eff079e9b275b1242cfdf5efef32f813eae403b47892634523ded44fb93
   .codex/agents/autofac-pull-request-reviewer.toml: sha256:ef599e67fe13b9e53302b7d87403fe86d401ca474bdeafffc9c8fc941d608456

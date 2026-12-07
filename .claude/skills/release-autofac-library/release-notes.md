@@ -10,7 +10,7 @@ Leave out everything else: CI and build changes, test restructuring, analyzer an
 
 Write each entry in plain language. Describe the effect for the consumer, not the pull request title: "Improved cache performance for reflection lookups", not "Refactor ReflectionCacheSet". Add a sentence after ` - ` when the consumer needs to know who is affected or what to do, such as "If you are on 9.3.3 and register an open generic against more than one service, upgrade."
 
-Credit people the same way in every entry, in parentheses at the very end, after any detail sentence: `(Issue #1110/PR #1111 - thanks @author!)`. Leave out the issue part when there is no issue: `(PR #1111 - thanks @author!)`. Thank whoever reported a bug as well when it was someone other than the author: `thanks @author, and @reporter for the report!`. A change pushed straight to `develop` has no pull request: give the issue if there is one, and thank its author only when it was not a maintainer's routine update. A plain `#1111` links within the same repository, so write an issue or pull request from another repository in full, such as `autofac/Autofac#1503`.
+Credit people the same way in every entry, in parentheses at the very end, after any detail sentence: `(Issue #1110/PR #1111 - thanks @author!)`. Leave out the issue part when there is no issue: `(PR #1111 - thanks @author!)`. Thank whoever reported a bug as well when it was someone other than the author: `thanks @author, and @reporter for the report!`. Do not thank maintainers for their own pull requests: when `gh api repos/autofac/<repo>/pulls/<n> --jq .author_association` is `OWNER` or `MEMBER`, give only the numbers, `(Issue #1110/PR #1111)`, and still thank an outside reporter. A change pushed straight to `develop` has no pull request: give the issue if there is one. A plain `#1111` links within the same repository, so write an issue or pull request from another repository in full, such as `autofac/Autofac#1503`.
 
 ## Routine Release
 
@@ -21,13 +21,14 @@ Use this for patch releases and for minor releases whose additions need no expla
 
 - Fix `Func<T>` on Mono full AOT - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException` (Issue #1110/PR #1111 - thanks @author-one, and @reporter for the report!)
 - Reduce decorator allocations (PR #1112 - thanks @author-two!)
+- Stop recording a skipped conditional decorator as applied (Issue #1113/PR #1114)
 - Updated dependencies:
   - System.Diagnostics.DiagnosticSource 10.0.1 => 10.0.15
   - Microsoft.Bcl.AsyncInterfaces (netstandard2.0 only) 10.0.1 => 10.0.15
 
 ## New Contributors
 
-- @author-two made their first contribution in https://github.com/autofac/Autofac/pull/1105
+- @author-two made their first contribution (PR #1105)
 
 **Full Changelog**: https://github.com/autofac/Autofac/compare/v9.3.4...v9.3.5
 ```
@@ -37,6 +38,7 @@ Use this for patch releases and for minor releases whose additions need no expla
 - List dependency updates as one `Updated dependencies:` bullet at the end, with one nested item per package: `Name old => new`. When only one package moved, keep it on one line: `Updated dependency: Name old => new`.
 - Take both versions from the project files under `src/`, the old one at the previous release's tag and the new one at the release commit, so a package moved twice since the last release still shows one step. Leave out test, analyzer, and build-only packages.
 - Add the target framework in parentheses after the name when a package applies to only some of them, such as `Microsoft.Bcl.AsyncInterfaces (netstandard2.0 only)`.
+- The third entry is a maintainer's own pull request, so it has no thanks.
 - Leave out "New Contributors" when there are none. A first contribution is someone's first merged pull request to that repository: check with `gh pr list --author <login> --state merged`.
 
 A release that only updates dependencies is a single bullet:
