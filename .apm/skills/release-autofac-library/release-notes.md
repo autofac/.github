@@ -10,7 +10,7 @@ Leave out everything else: CI and build changes, test restructuring, analyzer an
 
 Write each entry in plain language. Describe the effect for the consumer, not the pull request title: "Improved cache performance for reflection lookups", not "Refactor ReflectionCacheSet". Add a sentence after ` - ` when the consumer needs to know who is affected or what to do, such as "If you are on 9.3.3 and register an open generic against more than one service, upgrade."
 
-Credit people the same way in every entry, in parentheses right after the description: `(Issue #1110/PR #1111 - thanks @author!)`. Leave out the issue part when there is no issue: `(PR #1111 - thanks @author!)`. Thank whoever reported a bug as well when it was someone other than the author: `thanks @author, and @reporter for the report!`. A change pushed straight to `develop` has no pull request: give the issue if there is one, and thank its author only when it was not a maintainer's routine update. A plain `#1111` links within the same repository, so write an issue or pull request from another repository in full, such as `autofac/Autofac#1503`.
+Credit people the same way in every entry, in parentheses at the very end, after any detail sentence: `(Issue #1110/PR #1111 - thanks @author!)`. Leave out the issue part when there is no issue: `(PR #1111 - thanks @author!)`. Thank whoever reported a bug as well when it was someone other than the author: `thanks @author, and @reporter for the report!`. A change pushed straight to `develop` has no pull request: give the issue if there is one, and thank its author only when it was not a maintainer's routine update. A plain `#1111` links within the same repository, so write an issue or pull request from another repository in full, such as `autofac/Autofac#1503`.
 
 ## Routine Release
 
@@ -19,7 +19,7 @@ Use this for patch releases and for minor releases whose additions need no expla
 ```markdown
 ## What's Changed
 
-- Fix `Func<T>` on Mono full AOT (Issue #1110/PR #1111 - thanks @author-one, and @reporter for the report!) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`.
+- Fix `Func<T>` on Mono full AOT - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException` (Issue #1110/PR #1111 - thanks @author-one, and @reporter for the report!)
 - Reduce decorator allocations (PR #1112 - thanks @author-two!)
 - Updated dependencies:
   - System.Diagnostics.DiagnosticSource 10.0.1 => 10.0.15
@@ -96,7 +96,9 @@ This is a pretty big release for Autofac with some major new functionality!
 
 ## AnyKey Support
 
-Autofac now natively supports `AnyKey` (Issue #1120/PR #1121 - thanks @author-one!). It behaves the way `AnyKey` works in Microsoft.Extensions.DependencyInjection:
+Autofac now natively supports `AnyKey`, which behaves the way `AnyKey` works in Microsoft.Extensions.DependencyInjection (Issue #1120/PR #1121 - thanks @author-one!).
+
+Register a component for any key, and it answers every keyed request:
 
 ```csharp
 var builder = new ContainerBuilder();
@@ -117,7 +119,7 @@ A pass over the resolve path added caching for reflection data and optimized a f
 
 - Give each feature its own heading, named for the feature.
 - Show the smallest code sample that gets a consumer started, and link the documentation page or specification tests with more detail.
-- Credit each feature the same way as a list entry, at the end of its first sentence.
+- Credit each feature the same way as a list entry, at the end of its opening paragraph.
 - Call out costs and caveats in a blockquote, such as a feature that hurts performance and should stay off in production.
 - Smaller changes follow in their own sections, or in one "Additional Changes" list.
 - A feature release that also breaks something puts "Breaking Changes" first.
