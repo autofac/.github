@@ -10,17 +10,17 @@ Leave out everything else: CI and build changes, test restructuring, analyzer an
 
 Write each entry in plain language. Describe the effect for the consumer, not the pull request title: "Improved cache performance for reflection lookups", not "Refactor ReflectionCacheSet". Add a sentence after ` - ` when the consumer needs to know who is affected or what to do, such as "If you are on 9.3.3 and register an open generic against more than one service, upgrade."
 
-Credit people. Every change links its pull request and its issue, and names its author. Thank whoever reported a bug when it was someone other than the author. A change pushed straight to `develop` has no pull request to link: describe it without one, and name its author only when it was not a maintainer's routine update.
+Credit people the same way in every entry, in parentheses right after the description: `(Issue #1110/PR #1111 - thanks @author!)`. Leave out the issue part when there is no issue: `(PR #1111 - thanks @author!)`. Thank whoever reported a bug as well when it was someone other than the author: `thanks @author, and @reporter for the report!`. A change pushed straight to `develop` has no pull request: give the issue if there is one, and thank its author only when it was not a maintainer's routine update. A plain `#1111` links within the same repository, so write an issue or pull request from another repository in full, such as `autofac/Autofac#1503`.
 
 ## Routine Release
 
-Use this for patch releases and for minor releases whose additions need no explanation beyond one line each. It is the shape GitHub generates, written by hand. The examples here use placeholder logins and numbers; use the real ones from each pull request.
+Use this for patch releases and for minor releases whose additions need no explanation beyond one line each. The examples here use placeholder logins and numbers; use the real ones from each pull request.
 
 ```markdown
 ## What's Changed
 
-- Fix `Func<T>` on Mono full AOT by @author-one in https://github.com/autofac/Autofac/pull/1111 (fixes #1110) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`. Thanks to @reporter for the report.
-- Reduce decorator allocations by @author-two in https://github.com/autofac/Autofac/pull/1112
+- Fix `Func<T>` on Mono full AOT (Issue #1110/PR #1111 - thanks @author-one, and @reporter for the report!) - since 9.2.0, resolving any `Func<T>` in iOS and MAUI release builds threw `ExecutionEngineException`.
+- Reduce decorator allocations (PR #1112 - thanks @author-two!)
 - Updated dependencies:
   - System.Diagnostics.DiagnosticSource 10.0.1 => 10.0.15
   - Microsoft.Bcl.AsyncInterfaces (netstandard2.0 only) 10.0.1 => 10.0.15
@@ -71,7 +71,7 @@ Updated Autofac for .NET 10. New current set of target frameworks: `net10.0;net8
 ## Breaking Changes
 
 - Dropped support for `net6.0` and `net7.0`.
-- Converted `ResolveRequest` into a `readonly struct` (#1113 - thanks @author-three!).
+- Converted `ResolveRequest` into a `readonly struct` (Issue #1112/PR #1113 - thanks @author-three!).
 
 ## Additional Changes
 
@@ -96,7 +96,7 @@ This is a pretty big release for Autofac with some major new functionality!
 
 ## AnyKey Support
 
-Autofac now [natively supports `AnyKey`](https://github.com/autofac/Autofac/pull/1475). It behaves the way `AnyKey` works in Microsoft.Extensions.DependencyInjection:
+Autofac now natively supports `AnyKey` (Issue #1120/PR #1121 - thanks @author-one!). It behaves the way `AnyKey` works in Microsoft.Extensions.DependencyInjection:
 
 ```csharp
 var builder = new ContainerBuilder();
@@ -110,13 +110,14 @@ var service = container.ResolveKeyed<IService>("service1");
 
 ## General Performance Improvements
 
-A pass over the resolve path [added caching](https://github.com/autofac/Autofac/pull/1478) for reflection data and optimized a few common cases.
+A pass over the resolve path added caching for reflection data and optimized a few common cases (PR #1122 - thanks @author-two!).
 
 **Full Changelog**: https://github.com/autofac/Autofac/compare/v9.0.0...v9.1.0
 ````
 
 - Give each feature its own heading, named for the feature.
-- Show the smallest code sample that gets a consumer started, and link the pull request and the documentation page or specification tests with more detail.
+- Show the smallest code sample that gets a consumer started, and link the documentation page or specification tests with more detail.
+- Credit each feature the same way as a list entry, at the end of its first sentence.
 - Call out costs and caveats in a blockquote, such as a feature that hurts performance and should stay off in production.
 - Smaller changes follow in their own sections, or in one "Additional Changes" list.
 - A feature release that also breaks something puts "Breaking Changes" first.
