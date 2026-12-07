@@ -105,6 +105,7 @@ $sharedPrimitives = @(
     '.apm/instructions/project-context.instructions.md',
     '.apm/instructions/pull-request.instructions.md',
     '.apm/agents/autofac-pull-request-reviewer.agent.md',
+    '.apm/skills/release-autofac-library',
     '.apm/skills/review-autofac-pull-request'
 )
 
@@ -115,9 +116,13 @@ $excludedPrimitives = @{
     'Documentation' = @(
         '.apm/instructions/csharp.instructions.md',
         '.apm/instructions/library-design.instructions.md',
-        '.apm/instructions/powershell.instructions.md'
+        '.apm/instructions/powershell.instructions.md',
+        '.apm/skills/release-autofac-library'
     )
-    'Examples'      = @('.apm/instructions/library-design.instructions.md')
+    'Examples'      = @(
+        '.apm/instructions/library-design.instructions.md',
+        '.apm/skills/release-autofac-library'
+    )
 }
 
 $markdownlintIgnore = @(
