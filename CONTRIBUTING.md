@@ -22,9 +22,11 @@ The Autofac Code of Conduct [is posted on GitHub](CODE_OF_CONDUCT.md). It is exp
 - **Code review.** Some iteration may take place requiring updates to the pull request (e.g., to fix a typo or add error handling).
 - **Pull request acceptance.** The pull request will be accepted into the `develop` branch and ships from `main` with the next release.
 
+You don't need permission to work on an issue, and we don't assign them. If you want to fix one, say in the issue how you would fix it. That starts the design discussion, and it's welcome from anyone. A comment that only offers to work on an issue is hidden as off-topic.
+
 ## AI-Assisted Contributions
 
-You may use AI tools, but you are the author. Read, understand, and test every line before you submit it, and be ready to explain and change it yourself in review. Say in the pull request description that an AI tool helped. Do not add AI co-author trailers to commits.
+You may use AI tools, but you are the author. Read, understand, and test every line before you submit it, and be ready to explain and change it yourself in review. Say in the pull request description that an AI tool helped. Do not add AI co-author trailers to commits. End each issue with a `Human-verified:` line saying what you checked yourself. We close issues and pull requests that an AI agent opened with no person answering for them.
 
 Every Autofac repository carries agent instructions generated from [the rules in this repository](.apm/instructions), and most coding agents read them automatically. Keep what you submit short: a maintainer reads every word.
 
