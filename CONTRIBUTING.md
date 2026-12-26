@@ -26,7 +26,7 @@ You don't need permission to work on an issue, and we don't assign them. If you 
 
 ## AI-Assisted Contributions
 
-You may use AI tools, but you are the author. Read, understand, and test every line before you submit it, and be ready to explain and change it yourself in review. Say in the pull request description that an AI tool helped. Do not add AI co-author trailers to commits. End each issue and pull request with a `Human-verified:` line saying what you checked yourself. We close issues and pull requests that an AI agent opened with no person answering for them.
+You may use AI tools, but you are the author. Read, understand, and test every line before you submit it, and be ready to explain and change it yourself in review. Say in the pull request description that an AI tool helped. Do not add AI co-author trailers to commits. End each issue with a `Human-verified:` line saying what you checked yourself. We close issues and pull requests that an AI agent opened with no person answering for them.
 
 Every Autofac repository carries agent instructions generated from [the rules in this repository](.apm/instructions), and most coding agents read them automatically. Keep what you submit short: a maintainer reads every word.
 
