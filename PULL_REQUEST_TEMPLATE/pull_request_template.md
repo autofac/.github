@@ -9,3 +9,5 @@ Fixes #
 - [ ] I discussed this change in an issue before opening the pull request.
 - [ ] Tests cover the change, and the build has no errors or warnings.
 - [ ] An AI tool helped write this change. I have reviewed every line and can explain it.
+
+Human-verified: <!-- What you checked yourself, such as running the tests or the scenario from the issue. -->
