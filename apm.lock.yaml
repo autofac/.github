@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.39.4
+apm_version: 1.0.0
 manifest_targets:
 - claude
 - codex
@@ -257,7 +257,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:01316573d66593d05f3eea876af1517d7e4125e72688889aa6d42de58fdd6bc1
+  content_hash: sha256:ec81ca7b4679a8b54ad709693b0ecc76096f67a2d4cbf00ee6ea9ef118018fbe
 - kind: project-relative
   target: copilot
   value: .github/instructions/library-design.instructions.md
@@ -302,7 +302,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:423ee938d6b9e1c65d8621737404cb34974f98beda7ee3bc6b84328cf3526fbb
+  content_hash: sha256:455e8b3936239eb65f8d1c09043b2b2c490f03573a71aa68be248df263f0a726
 local_deployed_files:
 - .agents/skills/propagate-autofac-release
 - .agents/skills/propagate-autofac-release/SKILL.md
@@ -359,9 +359,9 @@ local_deployed_file_hashes:
   .github/instructions/csharp.instructions.md: sha256:9276bb5b3a44f7722bd06138d39a12bbb1167996a3b0d3bcc80b5e2236ceb160
   .github/instructions/documentation.instructions.md: sha256:3b45d80a35bafa091470903d371357eb812b8adab3c1429b33428593d5903434
   .github/instructions/github-actions.instructions.md: sha256:9be11b24d16c5e753db3d91a11faa789ab999e21d42e4cc945e1ad13e4ec61f4
-  .github/instructions/issues.instructions.md: sha256:01316573d66593d05f3eea876af1517d7e4125e72688889aa6d42de58fdd6bc1
+  .github/instructions/issues.instructions.md: sha256:ec81ca7b4679a8b54ad709693b0ecc76096f67a2d4cbf00ee6ea9ef118018fbe
   .github/instructions/library-design.instructions.md: sha256:35ef636d0f4f3b96e52a28a42d709c99c45ad7e6ba42ec36ee6b05182ac77c46
   .github/instructions/markdown.instructions.md: sha256:4720377385281e6196f92bf0b1657a8f7dd93bd481ec9f5fbca2cf0ffc08d6cb
   .github/instructions/powershell.instructions.md: sha256:49c9cb09f5c9bfe7c474a9200c13d9281dfd2fea9c3da1007e3a29594e6c232c
   .github/instructions/project-context.instructions.md: sha256:fd007f3d21022748c8ac8770b84f54696d24e45b2c9d5e5e8051b0a6be48010e
-  .github/instructions/pull-request.instructions.md: sha256:423ee938d6b9e1c65d8621737404cb34974f98beda7ee3bc6b84328cf3526fbb
+  .github/instructions/pull-request.instructions.md: sha256:455e8b3936239eb65f8d1c09043b2b2c490f03573a71aa68be248df263f0a726
