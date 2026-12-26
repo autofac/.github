@@ -1,0 +1,60 @@
+name: Feature Request
+description: Suggest an idea to make Autofac better.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep it short. Features are weighed on how many Autofac users they help and what they cost to maintain for years, so the problem matters more than the solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What is hard to do today, such as "It's really difficult to [...]".
+    validations:
+      required: true
+  - type: textarea
+    id: current-code
+    attributes:
+      label: What You Do Today
+      description: The smallest code sample showing how you solve the problem with the existing API, and why it is not enough.
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Desired Solution
+      description: What you want to happen. For an API change, show how you would call it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives You've Considered
+  - type: input
+    id: autofac-version
+    attributes:
+      label: Autofac Version
+      placeholder: "9.0.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: .NET Runtime
+      placeholder: ".NET 10.0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Who else would benefit, and anything else a maintainer needs.
+  - type: input
+    id: human-verified
+    attributes:
+      label: Human-Verified
+      description: What you confirmed yourself, and whether an AI tool helped write this.
+      placeholder: I tried the code above on Autofac 9.0.0 and .NET 10. An AI tool helped write this request.
+    validations:
+      required: true

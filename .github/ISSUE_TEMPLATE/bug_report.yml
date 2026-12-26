@@ -1,0 +1,80 @@
+name: Bug Report
+description: Create a report to help us fix a problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        File this in the repository that owns the code. A problem with Autofac.Extensions.DependencyInjection or Autofac.Multitenant belongs in that repository, not in core Autofac. The [troubleshooting docs](https://docs.autofac.org/en/latest/troubleshooting/index.html) may answer it first.
+
+        Keep it short. A failing test and the full stack trace tell us more than a long explanation.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: One or two sentences on what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: The smallest failing unit test you can write, using only Autofac and the integration in question.
+      render: csharp
+      value: |
+        public class ReproTest
+        {
+            [Fact]
+            public void Repro()
+            {
+                var builder = new ContainerBuilder();
+                var container = builder.Build();
+                Assert.NotNull(container);
+            }
+        }
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: One or two sentences on what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: exception
+    attributes:
+      label: Exception with Stack Trace
+      description: If you see an exception, paste the whole thing as text.
+      render: text
+  - type: input
+    id: autofac-version
+    attributes:
+      label: Autofac Version
+      placeholder: "9.0.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: .NET Runtime
+      placeholder: ".NET 10.0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Other Dependencies
+      description: Names and versions of the Autofac integrations and other packages involved.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Info
+      description: Anything else a maintainer needs.
+  - type: input
+    id: human-verified
+    attributes:
+      label: Human-Verified
+      description: What you confirmed yourself, and whether an AI tool helped write this.
+      placeholder: I ran the test above on Autofac 9.0.0 and .NET 10. An AI tool helped write this issue.
+    validations:
+      required: true
